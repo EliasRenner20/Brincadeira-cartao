@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Cartão Roubado </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Formulário -->
+            <div class="form-section">
+                <h1>Verificador de Roubo de Cartão </h1>
+                <p class="subtitle">Digite seus dados para verificar se seu cartão foi roubado! </p>
+                
+                <form id="cartaoForm">
+                    <div class="form-group">
+                        <label for="numero">Número do Cartão:</label>
+                        <input type="text" id="numero" placeholder="0000 0000 0000 0000" maxlength="19" oninput="atualizarCartao()">
+                        <small>16 dígitos</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="titular">Nome do Titular:</label>
+                        <input type="text" id="titular" placeholder="NOME DO TITULAR" maxlength="25" oninput="atualizarCartao()">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mes">Mês de Validade:</label>
+                            <input type="text" id="mes" placeholder="MM" maxlength="2" oninput="atualizarCartao()">
+                        </div>
+                        <div class="form-group">
+                            <label for="ano">Ano de Validade:</label>
+                            <input type="text" id="ano" placeholder="AA" maxlength="2" oninput="atualizarCartao()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cvv">CVV (Código de Segurança):</label>
+                        <input type="text" id="cvv" placeholder="000" maxlength="3" oninput="atualizarCartao()">
+                        <small>3 dígitos no verso</small>
+                    </div>
+
+                    <button type="button" onclick="verificarRobo()" class="btn-verificar">
+                        Verificar se Está Roubado!
+                    </button>
+                </form>
+
+                <div id="resultado" class="resultado-alerta"></div>
+            </div>
+
+            <!-- Cartão Animado -->
+            <div class="card-section">
+                <div class="card-container">
+                    <div class="cartao-display" id="cartaoDisplay">
+                        <div class="cartao-frente">
+                            <div class="chip"></div>
+                            <div class="numero-display" id="numeroDisplay">0000 0000 0000 0000</div>
+                            <div class="info-bottom">
+                                <div class="titular-display" id="titularDisplay">NOME DO TITULAR</div>
+                                <div class="data-display">
+                                    <span id="mesDisplay">MM</span>/<span id="anoDisplay">AA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Setas indicadoras -->
+                    <div class="indicadores">
+                        <div class="indicador" id="indNumero" style="display: none;">
+                            <div class="seta-apontando">👆</div>
+                            <p>Número do Cartão</p>
+                        </div>
+                        <div class="indicador" id="indTitular" style="display: none;">
+                            <div class="seta-apontando">👆</div>
+                            <p>Nome do Titular</p>
+                        </div>
+                        <div class="indicador" id="indData" style="display: none;">
+                            <div class="seta-apontando">👆</div>
+                            <p>Data de Validade</p>
+                        </div>
+                        <div class="indicador" id="indCVV" style="display: none;">
+                            <div class="seta-apontando">👈</div>
+                            <p>Código CVV</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
